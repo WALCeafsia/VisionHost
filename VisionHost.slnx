@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/VisionHost.App.Wpf/VisionHost.App.Wpf.csproj" />
+    <Project Path="src/VisionHost.Core/VisionHost.Core.csproj" />
+    <Project Path="src/VisionHost.Hikvision/VisionHost.Hikvision.csproj" />
+    <Project Path="src/VisionHost.Service/VisionHost.Service.csproj" />
+  </Folder>
+</Solution>

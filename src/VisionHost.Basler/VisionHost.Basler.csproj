@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>VisionHost.Basler</RootNamespace>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <!--
+      Basler pylon 无官方 NuGet 包，需从 pylon SDK 安装目录引用 DLL。
+      设置环境/属性 BaslerPylonDir=<pylon 安装目录> 后此项目才会参与编译，
+      否则跳过（避免无 SDK 的机器/CI 编译失败）。
+    -->
+    <EnableDefaultItems Condition="'$(BaslerPylonDir)' == ''">false</EnableDefaultItems>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\VisionHost.Core\VisionHost.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(BaslerPylonDir)' != ''">
+    <Reference Include="Basler.Pylon">
+      <HintPath>$(BaslerPylonDir)\Development\Assemblies\Basler.Pylon.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
+</Project>

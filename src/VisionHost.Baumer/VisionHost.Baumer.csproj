@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>VisionHost.Baumer</RootNamespace>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <!--
+      堡盟 BGAPI 无官方 NuGet 包，需从 GAPI SDK 安装目录引用 DLL。
+      设置属性 BaumerGapiDir=<GAPI 安装目录> 后参与编译，否则跳过。
+    -->
+    <EnableDefaultItems Condition="'$(BaumerGapiDir)' == ''">false</EnableDefaultItems>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\VisionHost.Core\VisionHost.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(BaumerGapiDir)' != ''">
+    <Reference Include="BGAPI2">
+      <HintPath>$(BaumerGapiDir)\dotnet\BGAPI2.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
+</Project>

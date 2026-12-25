@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>VisionHost.Hikvision</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\VisionHost.Core\VisionHost.Core.csproj" />
+  </ItemGroup>
+
+  <!-- 海康 MVS 官方 .NET 封装（NuGet，兼容 net8.0）。运行时仍需本机安装 MVS。 -->
+  <ItemGroup>
+    <PackageReference Include="MvCameraControl.Net" Version="1.1.0" />
+  </ItemGroup>
+
+</Project>
